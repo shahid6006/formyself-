@@ -1,6 +1,6 @@
 import React, { useMemo, useState } from 'react';
 import { Check } from 'lucide-react';
-import { MotionPreset } from '../types';
+import type { MotionPreset } from '../types';
 import { DAILY_CHECKLIST } from '../lib/defaults';
 import { getStaggerStyle } from '../lib/motionDirector';
 import { triggerHaptic } from '../lib/timeEngine';

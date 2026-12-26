@@ -1,4 +1,4 @@
-import { TaskCategory } from '../types';
+import type { TaskCategory } from '../types';
 
 export interface CategoryPalette {
   label: string;

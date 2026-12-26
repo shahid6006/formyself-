@@ -1,4 +1,4 @@
-import { AppState, DayLog, MotionPreset, RoutineTask, ThemeMode } from '../types';
+import type { AppState, DayLog, MotionPreset, RoutineTask, ThemeMode } from '../types';
 import { DEFAULT_TASKS } from './defaults';
 import { addDaysToKey, formatDateKey } from './timeEngine';
 

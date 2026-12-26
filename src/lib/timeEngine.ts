@@ -1,4 +1,4 @@
-import { DayLog, EvaluatedTask, HeroResolution, RoutineTask, TaskStatus } from '../types';
+import type { DayLog, EvaluatedTask, HeroResolution, RoutineTask, TaskStatus } from '../types';
 
 export function pad2(n: number): string {
   return n < 10 ? `0${n}` : `${n}`;

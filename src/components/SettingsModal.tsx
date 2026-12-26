@@ -14,7 +14,7 @@ import {
   Volume2,
   X,
 } from 'lucide-react';
-import { MotionPreset, ThemeMode } from '../types';
+import type { MotionPreset, ThemeMode } from '../types';
 import { DEMO_PRESETS } from '../lib/defaults';
 import { MOTION_PRESETS } from '../lib/motionDirector';
 import { playPreOpenChime, unlockAudio } from '../lib/audioEngine';

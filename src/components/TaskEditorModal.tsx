@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { X } from 'lucide-react';
-import { RoutineTask, TaskCategory } from '../types';
+import type { RoutineTask, TaskCategory } from '../types';
 import { CATEGORY_LABELS } from '../lib/defaults';
 import { formatDuration, getDurationMinutes } from '../lib/timeEngine';
 

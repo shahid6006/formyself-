@@ -1,5 +1,5 @@
-import { CSSProperties } from 'react';
-import { MotionPreset } from '../types';
+import type { CSSProperties } from 'react';
+import type { MotionPreset } from '../types';
 
 export const MOTION_PRESETS: { id: MotionPreset; label: string; desc: string }[] = [
   { id: 'minimal', label: 'Minimal', desc: 'Instant, crisp transitions' },

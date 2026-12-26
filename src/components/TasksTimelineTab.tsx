@@ -9,9 +9,9 @@ import {
   Plus,
   Trash2,
 } from 'lucide-react';
-import {
+import { MISS_REASONS } from '../types';
+import type {
   EvaluatedTask,
-  MISS_REASONS,
   MissReason,
   MotionPreset,
   RoutineTask,

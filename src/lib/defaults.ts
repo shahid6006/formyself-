@@ -1,4 +1,4 @@
-import { ChecklistItem, RoutineTask, TaskCategory } from '../types';
+import type { ChecklistItem, RoutineTask, TaskCategory } from '../types';
 
 export const CATEGORY_LABELS: Record<TaskCategory, string> = {
   study: 'Study',

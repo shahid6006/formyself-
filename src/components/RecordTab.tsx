@@ -7,7 +7,7 @@ import {
   TrendingDown,
   TrendingUp,
 } from 'lucide-react';
-import { DayLog, MotionPreset, RoutineTask } from '../types';
+import type { DayLog, MotionPreset, RoutineTask } from '../types';
 import { getStaggerStyle } from '../lib/motionDirector';
 import {
   computeAnalytics,

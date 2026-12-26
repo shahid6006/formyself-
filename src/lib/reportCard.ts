@@ -1,4 +1,4 @@
-import { RoutineAnalytics } from './timeEngine';
+import type { RoutineAnalytics } from './timeEngine';
 
 export interface ReportCardPayload {
   todayKey: string;

@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { AlertTriangle, Minus, Plus, Timer, X } from 'lucide-react';
-import { WorkoutReps } from '../types';
+import type { WorkoutReps } from '../types';
 import { triggerHaptic } from '../lib/timeEngine';
 import { playRestTimerBeep, unlockAudio } from '../lib/audioEngine';
 

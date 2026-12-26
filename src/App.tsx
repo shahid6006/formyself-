@@ -1,6 +1,6 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { CalendarCheck2, CheckSquare, Clock, ListChecks } from 'lucide-react';
-import {
+import type {
   ActiveTab,
   AppState,
   MissReason,

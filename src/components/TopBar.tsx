@@ -1,6 +1,6 @@
 import React from 'react';
 import { Flame, Moon, SlidersHorizontal, Sun, WifiOff } from 'lucide-react';
-import { ThemeMode } from '../types';
+import type { ThemeMode } from '../types';
 import { formatClockFull, formatDateReadable } from '../lib/timeEngine';
 import { DevilEmblem } from './DevilEmblem';
 

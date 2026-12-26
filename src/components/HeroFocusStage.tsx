@@ -10,7 +10,7 @@ import {
   Minimize2,
   Moon,
 } from 'lucide-react';
-import { HeroResolution, WorkoutReps } from '../types';
+import type { HeroResolution, WorkoutReps } from '../types';
 import { CATEGORY_LABELS } from '../lib/defaults';
 import { CATEGORY_PALETTES, getUrgencyColor } from '../lib/themeAccents';
 import {
