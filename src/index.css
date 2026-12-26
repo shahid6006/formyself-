@@ -1,0 +1,345 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    color-scheme: light;
+    --surface-canvas: #ffffff;
+    --surface-card: rgba(248, 250, 252, 0.86);
+    --surface-inset: rgba(241, 245, 249, 0.9);
+    --line-subtle: rgba(15, 23, 42, 0.08);
+    --spring-ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+    /* Balanced motion defaults */
+    --motion-dur: 340ms;
+    --motion-push-x: 24px;
+    --motion-modal-tilt: 5deg;
+    --motion-item-y: 12px;
+    --motion-scrim-dur: 240ms;
+  }
+
+  :root[data-motion="minimal"] {
+    --motion-dur: 120ms;
+    --motion-push-x: 0px;
+    --motion-modal-tilt: 0deg;
+    --motion-item-y: 0px;
+    --motion-scrim-dur: 100ms;
+  }
+
+  :root[data-motion="balanced"] {
+    --motion-dur: 340ms;
+    --motion-push-x: 24px;
+    --motion-modal-tilt: 5deg;
+    --motion-item-y: 12px;
+    --motion-scrim-dur: 240ms;
+  }
+
+  :root[data-motion="showcase"] {
+    --motion-dur: 460ms;
+    --motion-push-x: 42px;
+    --motion-modal-tilt: 9deg;
+    --motion-item-y: 18px;
+    --motion-scrim-dur: 320ms;
+  }
+
+  .dark {
+    color-scheme: dark;
+    --surface-canvas: #000000;
+    --surface-card: rgba(12, 13, 18, 0.72);
+    --surface-inset: rgba(20, 22, 29, 0.76);
+    --line-subtle: rgba(255, 255, 255, 0.08);
+  }
+
+  html,
+  body {
+    font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    -webkit-tap-highlight-color: transparent;
+    overscroll-behavior-y: none;
+  }
+
+  .font-tabular {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Frosted Glassmorphism over pure #000000 OLED */
+.cadence-glass {
+  background-color: var(--surface-card);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--line-subtle);
+}
+
+.cadence-glass-inset {
+  background-color: var(--surface-inset);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--line-subtle);
+}
+
+.pb-safe {
+  padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+}
+
+.pt-safe {
+  padding-top: max(0px, env(safe-area-inset-top));
+}
+
+/* 1. App Launch: Layered Splash Emblem Morph & Hero Ring Draw */
+@keyframes cadence-splash-morph {
+  0% {
+    opacity: 0;
+    transform: scale(0.76) rotate(-18deg);
+  }
+  55% {
+    opacity: 1;
+    transform: scale(1.04) rotate(2deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+@keyframes cadence-splash-sweep {
+  from {
+    stroke-dashoffset: 251;
+  }
+  to {
+    stroke-dashoffset: 48;
+  }
+}
+
+@keyframes cadence-ring-launch {
+  from {
+    opacity: 0;
+    transform: scale(0.88) rotate(-25deg);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+@keyframes cadence-orbit-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* 2. Task-to-Task & Tab Directional Push / Morph Slide */
+@keyframes cadence-push-right {
+  from {
+    opacity: 0;
+    transform: translate3d(var(--motion-push-x), 0, 0) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes cadence-push-left {
+  from {
+    opacity: 0;
+    transform: translate3d(calc(var(--motion-push-x) * -1), 0, 0) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+/* 3. Staggered Item Entrance (GPU-only transform + opacity) */
+@keyframes cadence-stagger-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, var(--motion-item-y), 0) scale(0.99);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+/* 4. Modals / Sheets: Perspective Zoom/Tilt Reveal + Fading Scrim */
+@keyframes cadence-scrim-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes cadence-perspective-sheet {
+  from {
+    opacity: 0;
+    transform: perspective(1100px) rotateX(var(--motion-modal-tilt)) translate3d(0, 28px, 0) scale(0.955);
+  }
+  to {
+    opacity: 1;
+    transform: perspective(1100px) rotateX(0deg) translate3d(0, 0, 0) scale(1);
+  }
+}
+
+/* 5. Completion Checkmark Draw, Expanding Ripple & Confetti vs. Missed Stamp/Shake */
+@keyframes cadence-urgency-pulse {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.78;
+    transform: scale(1.015);
+  }
+}
+
+@keyframes cadence-check-draw {
+  from {
+    stroke-dashoffset: 32;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes cadence-complete-ripple {
+  0% {
+    opacity: 0.65;
+    transform: scale(0.88);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.38);
+  }
+}
+
+@keyframes cadence-stamp-in {
+  0% {
+    opacity: 0;
+    transform: rotate(-16deg) scale(1.7);
+  }
+  70% {
+    opacity: 1;
+    transform: rotate(-9deg) scale(0.96);
+  }
+  100% {
+    opacity: 1;
+    transform: rotate(-10deg) scale(1);
+  }
+}
+
+@keyframes cadence-missed-shake {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  20% { transform: translate3d(-3px, 0, 0); }
+  40% { transform: translate3d(3px, 0, 0); }
+  60% { transform: translate3d(-2px, 0, 0); }
+  80% { transform: translate3d(2px, 0, 0); }
+}
+
+@keyframes cadence-confetti-burst {
+  0% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1) rotate(0deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--tx), var(--ty), 0) scale(0.35) rotate(var(--rot));
+  }
+}
+
+/* Motion Director Utility Classes */
+.animate-cadence-in {
+  animation: cadence-stagger-in var(--motion-dur) var(--spring-ease) both;
+}
+
+.motion-stagger-item {
+  animation: cadence-stagger-in var(--motion-dur) var(--spring-ease) both;
+}
+
+.motion-push-right {
+  animation: cadence-push-right var(--motion-dur) var(--spring-ease) both;
+}
+
+.motion-push-left {
+  animation: cadence-push-left var(--motion-dur) var(--spring-ease) both;
+}
+
+.animate-cadence-scrim {
+  animation: cadence-scrim-in var(--motion-scrim-dur) var(--spring-ease) both;
+}
+
+.animate-cadence-sheet {
+  transform-origin: center bottom;
+  animation: cadence-perspective-sheet var(--motion-dur) var(--spring-ease) both;
+}
+
+.animate-splash-morph {
+  animation: cadence-splash-morph 560ms var(--spring-ease) both;
+}
+
+.animate-splash-sweep {
+  animation: cadence-splash-sweep 600ms var(--spring-ease) both;
+}
+
+.animate-ring-launch {
+  animation: cadence-ring-launch 520ms var(--spring-ease) both;
+}
+
+.animate-orbit-slow {
+  transform-origin: 130px 130px;
+  animation: cadence-orbit-spin 28s linear infinite;
+}
+
+.animate-urgency-pulse {
+  transform-origin: center;
+  animation: cadence-urgency-pulse 1.5s ease-in-out infinite;
+}
+
+.animate-check-draw {
+  stroke-dasharray: 32;
+  animation: cadence-check-draw 420ms var(--spring-ease) both;
+}
+
+.animate-complete-ripple {
+  animation: cadence-complete-ripple 720ms var(--spring-ease) both;
+}
+
+.animate-missed-stamp {
+  animation: cadence-stamp-in 420ms var(--spring-ease) both;
+}
+
+.animate-missed-shake {
+  animation: cadence-missed-shake 380ms var(--spring-ease) both;
+}
+
+.cadence-confetti-dot {
+  animation: cadence-confetti-burst 760ms var(--spring-ease) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-cadence-in,
+  .motion-stagger-item,
+  .motion-push-right,
+  .motion-push-left,
+  .animate-cadence-scrim,
+  .animate-cadence-sheet,
+  .animate-splash-morph,
+  .animate-splash-sweep,
+  .animate-ring-launch,
+  .animate-orbit-slow,
+  .animate-urgency-pulse,
+  .animate-check-draw,
+  .animate-complete-ripple,
+  .animate-missed-stamp,
+  .animate-missed-shake,
+  .cadence-confetti-dot {
+    animation: none !important;
+    transition: none !important;
+  }
+}

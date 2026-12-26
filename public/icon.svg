@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
+  <defs>
+    <linearGradient id="hornGrad" x1="120" y1="70" x2="392" y2="410" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FB7185"/>
+      <stop offset="48%" stop-color="#EF4444"/>
+      <stop offset="100%" stop-color="#F97316"/>
+    </linearGradient>
+    <radialGradient id="auraGrad" cx="50%" cy="46%" r="52%">
+      <stop offset="0%" stop-color="#EF4444" stop-opacity="0.28"/>
+      <stop offset="62%" stop-color="#7F1D1D" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="#08080A"/>
+  <rect width="512" height="512" rx="112" fill="url(#auraGrad)"/>
+  <circle cx="256" cy="264" r="168" stroke="rgba(255,255,255,0.08)" stroke-width="4" stroke-dasharray="10 14"/>
+  <!-- Outer sharp geometric twin horns + angular horned mask -->
+  <path
+    d="M114 96 C108 164 132 212 166 232 L154 274 L256 414 L358 274 L346 232 C380 212 404 164 398 96 C356 138 332 158 308 170 L256 156 L204 170 C180 158 156 138 114 96 Z"
+    fill="#111115"
+    stroke="url(#hornGrad)"
+    stroke-width="20"
+    stroke-linejoin="round"
+  />
+  <!-- Inner angular brow crest -->
+  <path d="M188 186 L256 220 L324 186" stroke="url(#hornGrad)" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Fierce geometric glowing eyes -->
+  <polygon points="184,250 238,270 220,290 190,276" fill="url(#hornGrad)"/>
+  <polygon points="328,250 274,270 292,290 322,276" fill="url(#hornGrad)"/>
+  <!-- Precision clock fang diamond core -->
+  <polygon points="256,304 276,336 256,368 236,336" fill="none" stroke="#F8FAFC" stroke-width="10" stroke-linejoin="round"/>
+  <circle cx="256" cy="336" r="7" fill="#F97316"/>
+</svg>
